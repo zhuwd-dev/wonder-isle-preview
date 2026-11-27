@@ -13,7 +13,7 @@ on:
       source_sha:
         description: Full 40-character commit SHA from zhuwd-dev/wonder-isle
         required: true
-        default: 974dc49fb46f603e0917d6304a42d2730820fc11
+        default: 27be4764e7d225ee0aa506ac472cb0e8ae628cf4
         type: string
 
 permissions:
@@ -37,7 +37,7 @@ jobs:
         id: source
         shell: bash
         env:
-          REQUESTED_SHA: ${{ inputs.source_sha || '974dc49fb46f603e0917d6304a42d2730820fc11' }}
+          REQUESTED_SHA: ${{ inputs.source_sha || '27be4764e7d225ee0aa506ac472cb0e8ae628cf4' }}
         run: |
           set -euo pipefail
           [[ "$REQUESTED_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo 'source_sha must be a full 40-character lowercase SHA.' >&2; exit 2; }
@@ -92,6 +92,7 @@ jobs:
           XDG_CACHE_HOME: /tmp/wonder-isle-godot-cache
           PLAYWRIGHT_BROWSERS_PATH: /tmp/wonder-isle-playwright-browsers
           WEB_TEST_ARTIFACTS: /tmp/wonder-isle-preview-artifacts
+          WONDER_ISLE_Q012_SAVE: /tmp/wonder-isle-preview-artifacts/q012-save-from-game.json
         shell: bash
         run: |
           set -euo pipefail
@@ -111,6 +112,9 @@ jobs:
           "$PYTHON_BIN" -u tools/run_isolated_tests.py
           "$PYTHON_BIN" tools/test_web_preview.py build/web
           "$PYTHON_BIN" tools/test_mobile_web.py build/web
+          "$PYTHON_BIN" -u tools/test_story_browser.py build/web
+          "$PYTHON_BIN" -u tools/test_optional_quest_browser.py build/web
+          "$PYTHON_BIN" -u tools/test_q006_touch_browser.py build/web
           "$PYTHON_BIN" tools/test_save_mirror_cas.py
           echo "$SOURCE_SHA" > build/web/BUILD_COMMIT.txt
           [[ "$(cat build/web/BUILD_COMMIT.txt)" == "$SOURCE_SHA" ]]
