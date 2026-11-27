@@ -13,7 +13,7 @@ on:
       source_sha:
         description: Full 40-character commit SHA from zhuwd-dev/wonder-isle
         required: true
-        default: 27be4764e7d225ee0aa506ac472cb0e8ae628cf4
+        default: 0b2fe6ed4a8df93ee3b254ac726a0ab19d2b4d3e
         type: string
 
 permissions:
@@ -37,7 +37,7 @@ jobs:
         id: source
         shell: bash
         env:
-          REQUESTED_SHA: ${{ inputs.source_sha || '27be4764e7d225ee0aa506ac472cb0e8ae628cf4' }}
+          REQUESTED_SHA: ${{ inputs.source_sha || '0b2fe6ed4a8df93ee3b254ac726a0ab19d2b4d3e' }}
         run: |
           set -euo pipefail
           [[ "$REQUESTED_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo 'source_sha must be a full 40-character lowercase SHA.' >&2; exit 2; }
